@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KL Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      transition: 0.3s;
+    }
+
+    .light {
+      background: #fff;
+      color: #000;
+    }
+
+    .dark {
+      background: #222;
+      color: #fff;
+    }
+
+    #box {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .light-box {
+      background: #eee;
+    }
+
+    .dark-box {
+      background: #444;
+    }
+  </style>
+</head>
+
+<body class="light">
+
+  <div id="portal" style="padding:20px; min-height:100vh;">
+    <h1>KL Portal</h1>
+    <button id="toggleBtn">Toggle Theme</button>
+
+    <div id="box" class="light-box">Theme Applied</div>
+  </div>
+
+  <script>
+    let theme = "light";
+
+    document.getElementById("toggleBtn").onclick = function () {
+      theme = theme === "light" ? "dark" : "light";
+
+      // Change body class
+      document.body.className = theme;
+
+      // Change box style
+      document.getElementById("box").className = theme === "light" ? "light-box" : "dark-box";
+    };
+  </script>
+
+</body>
+</html>
